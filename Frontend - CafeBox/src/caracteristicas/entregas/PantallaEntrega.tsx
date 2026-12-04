@@ -17,6 +17,7 @@ import { Dato, Encabezado, Insignia, Tarjeta } from '../../componentes/ui';
 import { NoEncontrado } from '../../PantallaNoEncontrada';
 import { TONO_ENTREGA } from './PantallaEntregas';
 import type { EstadoEntrega } from '../../api/tipos';
+import { IconoCandado, IconoLupa, IconoPalomita } from '../../componentes/Iconos';
 
 const PASOS: { estado: EstadoEntrega; titulo: string; descripcion: string }[] = [
   { estado: 'PROGRAMADA', titulo: 'Programada', descripcion: 'Ya tiene fecha asignada.' },
@@ -36,7 +37,7 @@ export function PantallaEntrega() {
     if (error instanceof ErrorDelServicio && (error.esNoEncontrado || error.esSinPermiso)) {
       return (
         <NoEncontrado
-          icono={error.esSinPermiso ? '🔒' : '🔎'}
+          icono={error.esSinPermiso ? <IconoCandado /> : <IconoLupa />}
           titulo={error.esSinPermiso ? 'Esta entrega no es tuya' : 'Esa entrega no existe'}
           motivo={
             error.esSinPermiso
@@ -102,7 +103,7 @@ export function PantallaEntrega() {
                           hecho ? 'bg-cafe-800 text-crema-50' : 'bg-cafe-100 text-cafe-400',
                         ].join(' ')}
                       >
-                        {hecho ? '✓' : indice + 1}
+                        {hecho ? <IconoPalomita className="h-4 w-4" /> : indice + 1}
                       </span>
                       {indice < PASOS.length - 1 ? (
                         <span

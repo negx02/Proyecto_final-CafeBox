@@ -11,6 +11,14 @@ export interface DatosDePlan {
   frecuencia: Frecuencia;
 }
 
+export interface DatosDeProducto {
+  nombre: string;
+  origen: string;
+  gramaje: number;
+  precioUnitario: number;
+  stockDisponible?: number;
+}
+
 export function crearServicioCatalogo(deps: {
   unidad: UnidadDeTrabajo;
   reloj: Reloj;
@@ -118,6 +126,44 @@ export function crearServicioCatalogo(deps: {
 
     async listarProductos(): Promise<Producto[]> {
       return unidad.repos.productos.listar();
+    },
+
+    async crearProducto(datos: DatosDeProducto): Promise<Producto> {
+      return unidad.enTransaccion(async (repos) => {
+        const producto: Producto = {
+          id: ids.nuevo(),
+          nombre: datos.nombre.trim(),
+          origen: datos.origen.trim(),
+          gramaje: datos.gramaje,
+          precioUnitario: datos.precioUnitario,
+          stockDisponible: datos.stockDisponible ?? 0,
+          activo: true,
+        };
+        await repos.productos.crear(producto);
+        return producto;
+      });
+    },
+
+    async actualizarProducto(
+      id: string,
+      cambios: Partial<DatosDeProducto> & { activo?: boolean },
+    ): Promise<Producto> {
+      return unidad.enTransaccion(async (repos) => {
+        const producto = await repos.productos.obtener(id);
+        if (!producto) throw new ErrorNoEncontrado('producto', id);
+
+        const actualizado: Producto = {
+          ...producto,
+          nombre: cambios.nombre?.trim() ?? producto.nombre,
+          origen: cambios.origen?.trim() ?? producto.origen,
+          gramaje: cambios.gramaje ?? producto.gramaje,
+          precioUnitario: cambios.precioUnitario ?? producto.precioUnitario,
+          stockDisponible: cambios.stockDisponible ?? producto.stockDisponible,
+          activo: cambios.activo ?? producto.activo,
+        };
+        await repos.productos.actualizar(actualizado);
+        return actualizado;
+      });
     },
 
     async ajustarStock(id: string, stockDisponible: number): Promise<Producto> {

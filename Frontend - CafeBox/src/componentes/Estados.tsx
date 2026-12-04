@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { ErrorDeRed, ErrorDelServicio, mensajeParaElUsuario, valeLaPenaReintentar } from '../api/errores';
 import { Boton } from './ui';
+import { IconoAlerta, IconoEnchufe, IconoTaza } from './Iconos';
 
 export function Cargando({ mensaje = 'Cargando…' }: { mensaje?: string }) {
   return (
@@ -31,17 +32,17 @@ export function Vacio({
   titulo,
   motivo,
   accion,
-  icono = '☕',
+  icono = <IconoTaza />,
 }: {
   titulo: string;
   motivo: string;
   accion?: ReactNode;
-  icono?: string;
+  icono?: ReactNode;
 }) {
   return (
     <div className="rounded-2xl border border-dashed border-cafe-300 bg-crema-50 px-6 py-14 text-center">
-      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-cafe-100 text-2xl">
-        <span aria-hidden="true">{icono}</span>
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-cafe-100 text-cafe-700">
+        {icono}
       </div>
       <h2 className="font-serif text-lg text-cafe-900">{titulo}</h2>
       <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-cafe-600">{motivo}</p>
@@ -75,8 +76,8 @@ export function ErrorDePantalla({
       className="rounded-2xl border border-rojo-200 bg-rojo-50 px-6 py-12 text-center"
       role="alert"
     >
-      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rojo-100 text-2xl">
-        <span aria-hidden="true">{esDeRed ? '🔌' : '⚠️'}</span>
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rojo-100 text-rojo-700">
+        {esDeRed ? <IconoEnchufe /> : <IconoAlerta />}
       </div>
       <h2 className="font-serif text-lg text-rojo-900">{encabezado}</h2>
       <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-rojo-800">

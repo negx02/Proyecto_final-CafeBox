@@ -526,16 +526,17 @@ export function documentoOpenApi(puerto: number) {
       },
       '/admin/productos': {
         get: { tags: ['Backoffice'], summary: 'Inventario con su stock', security: [{ credencial: [] }], responses: { 200: { description: 'Lista' }, ...errores(401, 403) } },
+        post: { tags: ['Backoffice'], summary: 'Da de alta un producto', security: [{ credencial: [] }], responses: { 201: { description: 'Producto creado' }, ...errores(400, 401, 403) } },
       },
       '/admin/productos/{id}': {
         patch: {
           tags: ['Backoffice'],
-          summary: 'Ajusta el stock disponible',
+          summary: 'Edita un producto o lo da de baja',
           description:
             'Operación con la que se demuestran los tres resultados del control de acceso: sin credencial 401, con credencial de CLIENTE 403, con credencial de ADMIN 200.',
           security: [{ credencial: [] }],
           parameters: [parametroId],
-          responses: { 200: { description: 'Stock ajustado' }, ...errores(400, 401, 403, 404) },
+          responses: { 200: { description: 'Producto actualizado' }, ...errores(400, 401, 403, 404) },
         },
       },
       '/admin/zonas-cobertura': {

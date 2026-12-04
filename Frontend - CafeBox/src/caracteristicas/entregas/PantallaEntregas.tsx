@@ -14,6 +14,7 @@ import {
 } from '../../componentes/formato';
 import { Boton, Encabezado, Insignia, Tarjeta } from '../../componentes/ui';
 import type { EntregaConDetalle, EstadoEntrega } from '../../api/tipos';
+import { IconoBuzon, IconoCalendario } from '../../componentes/Iconos';
 
 export const TONO_ENTREGA: Record<
   EstadoEntrega | 'PREVISTA',
@@ -62,7 +63,7 @@ export function PantallaEntregas() {
           case 'vacio':
             return (
               <Vacio
-                icono="🗓️"
+                icono={<IconoCalendario />}
                 titulo="Todavía no tienes entregas"
                 motivo="Cuando te suscribas a un plan, aquí aparecerá el calendario de tus cajas con su fecha y su estado."
                 accion={
@@ -98,7 +99,7 @@ export function PantallaEntregas() {
 
                 {visibles.length === 0 ? (
                   <Vacio
-                    icono={pestana === 'proximas' ? '🗓️' : '📭'}
+                    icono={pestana === 'proximas' ? <IconoCalendario /> : <IconoBuzon />}
                     titulo={
                       pestana === 'proximas'
                         ? 'No tienes entregas por venir'

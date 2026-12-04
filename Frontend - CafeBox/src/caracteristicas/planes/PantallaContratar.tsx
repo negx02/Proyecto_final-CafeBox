@@ -15,6 +15,7 @@ import { Boton, Campo, Encabezado, Seleccion, Tarjeta } from '../../componentes/
 import { useSesion } from '../../sesion/ContextoSesion';
 import { NoEncontrado } from '../../PantallaNoEncontrada';
 import type { ResultadoContratacion } from '../../api/tipos';
+import { IconoCaja } from '../../componentes/Iconos';
 
 interface ErroresDelFormulario {
   direccionEntrega?: string;
@@ -59,8 +60,8 @@ export function PantallaContratar() {
   if (resultado) {
     return (
       <div className="mx-auto max-w-lg text-center">
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-verde-50 text-3xl">
-          <span aria-hidden="true">📦</span>
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-verde-50 text-verde-800">
+          <IconoCaja className="h-7 w-7" />
         </div>
         <h1 className="font-serif text-2xl text-cafe-900">¡Listo, ya estás suscrito!</h1>
         <p className="mt-2 text-sm leading-relaxed text-cafe-600">

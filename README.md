@@ -1,12 +1,13 @@
-# CafeBox — Avance 3
+# CafeBox
 
 Proyecto final de Tópico de Aplicaciones Web, plan 2023. Proyecto 6:
 suscripciones de café de especialidad con entregas recurrentes.
 
-Este avance entrega **el portal del cliente**: la aplicación con la que el
-cliente compara planes, se suscribe y administra lo que ya contrató. El servicio
-que guarda los datos y aplica las reglas es el del avance 2, incluido aquí
-porque el portal no funciona sin él.
+El proyecto son **tres aplicaciones separadas**: un servicio que guarda los datos
+y aplica las reglas, el portal con el que el cliente contrata y administra su
+suscripción, y el panel con el que el personal administra el negocio. El mismo
+servicio atiende a los dos clientes sin que ninguno haya tenido que ceder para
+acomodar al otro.
 
 |                   |                                                                                      |
 | ----------------- | ------------------------------------------------------------------------------------ |
@@ -14,6 +15,7 @@ porque el portal no funciona sin él.
 | Capturas y video  | https://drive.google.com/drive/folders/172OoP9Q_X3FR2z50aqw-ZY-9mrIjceNW?usp=sharing |
 | Rama del servicio | `feat-servicio`                                                                      |
 | Rama del portal   | `feat-storefront`                                                                    |
+| Rama del panel    | `feat-administracion`                                                                |
 
 ---
 
@@ -22,13 +24,15 @@ porque el portal no funciona sin él.
 ```
 Avance3/
 ├── Backend - CafeBox/
-└── Frontend - CafeBox/
+├── Frontend - CafeBox/
+└── Panel - CafeBox/
 ```
 
 | Carpeta              | Qué es                                                                    | Su documentación               |
 | -------------------- | ------------------------------------------------------------------------- | ------------------------------ |
 | `Backend - CafeBox`  | Servicio HTTP. Express, Prisma, MySQL. Aplica todas las reglas.           | `Backend - CafeBox/README.md`  |
 | `Frontend - CafeBox` | Portal del cliente. React, Vite, axios. No guarda datos ni aplica reglas. | `Frontend - CafeBox/README.md` |
+| `Panel - CafeBox`    | Panel administrativo del personal. Consume el mismo servicio.             | `Panel - CafeBox/README.md`    |
 
 Cada carpeta tiene su README con el detalle: puntos de entrada, reglas, cuentas
 de prueba, estructura interna y qué falta en cada una. Lo que sigue aquí es lo
@@ -89,7 +93,15 @@ npm install
 npm run dev
 ```
 
-El portal queda en `http://localhost:5173` y el servicio en
+Y el panel administrativo, en una tercera terminal:
+
+```bash
+cd "Panel - CafeBox"
+npm install
+npm run dev
+```
+
+El portal queda en `http://localhost:5173`, el panel en `http://localhost:5174` y el servicio en
 `http://localhost:3000`, con su documentación navegable en
 `http://localhost:3000/documentacion`.
 

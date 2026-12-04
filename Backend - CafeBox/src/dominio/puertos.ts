@@ -38,6 +38,7 @@ export interface RepositorioProductos {
   listar(): Promise<Producto[]>;
   obtener(id: string): Promise<Producto | null>;
   crear(producto: Producto): Promise<void>;
+  actualizar(producto: Producto): Promise<void>;
   actualizarStock(id: string, stockDisponible: number): Promise<void>;
 }
 

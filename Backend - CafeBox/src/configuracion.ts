@@ -70,7 +70,7 @@ export function leerConfiguracion(): Configuracion {
     llaveFirma,
     duracionCredencial: opcional('JWT_EXPIRES_IN', '2h'),
 
-    origenesPermitidos: opcional('FRONTEND_ORIGIN', 'http://localhost:5173')
+    origenesPermitidos: opcional('FRONTEND_ORIGIN', 'http://localhost:5173,http://localhost:5174')
       .split(',')
       .map((o) => o.trim())
       .filter(Boolean),

@@ -108,6 +108,12 @@ export function crearRepositoriosEnMemoria(almacen: Almacen): Repositorios {
       async crear(producto) {
         almacen.productos.push(producto);
       },
+      async actualizar(producto) {
+        const indice = almacen.productos.findIndex((p) => p.id === producto.id);
+        if (indice < 0) return;
+        if (producto.stockDisponible < 0) throw new Error('stock_disponible no puede ser negativo');
+        almacen.productos[indice] = { ...producto };
+      },
       async actualizarStock(id, stockDisponible) {
         const producto = almacen.productos.find((p) => p.id === id);
         if (!producto) return;

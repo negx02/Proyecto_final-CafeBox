@@ -42,9 +42,7 @@ ALTER TABLE `saltos`
 ALTER TABLE `cambios_de_plan`
     ADD CONSTRAINT `cambios_ciclo_positivo` CHECK (`ciclo_aplica` > 0),
     ADD CONSTRAINT `cambios_estado_valido`
-        CHECK (`estado` IN ('SOLICITADO', 'CONFIRMADO', 'RECHAZADO')),
-    ADD CONSTRAINT `cambios_de_plan_distinto`
-        CHECK (`plan_anterior_id` <> `plan_nuevo_id`);
+        CHECK (`estado` IN ('SOLICITADO', 'CONFIRMADO', 'RECHAZADO'));
 
 ALTER TABLE `usuarios`
     ADD CONSTRAINT `usuarios_rol_valido` CHECK (`rol` IN ('ADMIN', 'CLIENTE')),

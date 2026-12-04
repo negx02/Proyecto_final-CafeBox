@@ -101,7 +101,7 @@ export function rutasSuscripciones(app: Aplicacion): Router {
         await suscripciones.proximasEntregas(
           identidadDe(req),
           req.params.id,
-          req.query.cuantas ?? 6,
+          Number(req.query.cuantas ?? 6),
         ),
       );
     }),

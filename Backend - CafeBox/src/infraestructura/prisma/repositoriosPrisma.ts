@@ -251,6 +251,19 @@ export function crearRepositoriosPrisma(bd: ClientePrisma): Repositorios {
           },
         });
       },
+      async actualizar(p) {
+        await bd.producto.update({
+          where: { id: p.id },
+          data: {
+            nombre: p.nombre,
+            origen: p.origen,
+            gramaje: p.gramaje,
+            precioUnitario: p.precioUnitario,
+            stockDisponible: p.stockDisponible,
+            activo: p.activo,
+          },
+        });
+      },
       async actualizarStock(id, stockDisponible) {
 
         await bd.producto.update({ where: { id }, data: { stockDisponible } });

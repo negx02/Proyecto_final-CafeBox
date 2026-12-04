@@ -74,14 +74,39 @@ export function rutasAdministracion(app: Aplicacion): Router {
     }),
   );
 
+  router.post(
+    '/productos',
+    validar({
+      body: z.object({
+        nombre: textoNoVacio('El nombre'),
+        origen: textoNoVacio('El origen', 120),
+        gramaje: enteroPositivo,
+        precioUnitario: dineroPositivo,
+        stockDisponible: enteroNoNegativo.optional(),
+      }),
+    }),
+    manejar(async (req, res) => {
+      creado(res, await catalogo.crearProducto(req.body));
+    }),
+  );
+
   router.patch(
     '/productos/:id',
     validar({
       params: z.object({ id: uuid }),
-      body: z.object({ stockDisponible: enteroNoNegativo }),
+      body: z
+        .object({
+          nombre: textoNoVacio('El nombre').optional(),
+          origen: textoNoVacio('El origen', 120).optional(),
+          gramaje: enteroPositivo.optional(),
+          precioUnitario: dineroPositivo.optional(),
+          stockDisponible: enteroNoNegativo.optional(),
+          activo: z.boolean().optional(),
+        })
+        .refine((v) => Object.keys(v).length > 0, 'No hay nada que actualizar'),
     }),
     manejar(async (req, res) => {
-      exito(res, await catalogo.ajustarStock(req.params.id, req.body.stockDisponible));
+      exito(res, await catalogo.actualizarProducto(req.params.id, req.body));
     }),
   );
 

@@ -4,6 +4,7 @@ import { api } from '../../api/cliente';
 import { useConsulta } from '../../api/consulta';
 import { CargandoLista, ErrorDePantalla, Vacio } from '../../componentes/Estados';
 import { dinero, TEXTO_FRECUENCIA } from '../../componentes/formato';
+import { ArteDeOrigen } from '../../componentes/Ilustraciones';
 import { Boton, Encabezado, Insignia, Tarjeta } from '../../componentes/ui';
 import type { Plan } from '../../api/tipos';
 
@@ -66,6 +67,10 @@ function TarjetaDePlan({ plan }: { plan: Plan }) {
 
   return (
     <Tarjeta comoEtiqueta="li" className="flex flex-col p-5">
+      <ArteDeOrigen
+        nombre={`${plan.producto.origen ?? ''} ${plan.producto.nombre}`}
+        className="mb-4 h-24 w-full rounded-xl"
+      />
       <div className="flex items-start justify-between gap-3">
         <h2 className="font-serif text-xl text-cafe-900">{plan.nombre}</h2>
         <Insignia tono="azul">{TEXTO_FRECUENCIA[plan.frecuencia]}</Insignia>

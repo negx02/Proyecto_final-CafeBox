@@ -27,9 +27,15 @@ declare module 'axios' {
   }
 }
 
-const DIRECCION_DEL_SERVICIO = (
-  import.meta.env.VITE_DIRECCION_SERVICIO ?? 'http://localhost:3000'
-).replace(/\/$/, '');
+const direccionConfigurada = import.meta.env.VITE_DIRECCION_SERVICIO;
+
+if (!direccionConfigurada) {
+  throw new Error(
+    'Falta la variable VITE_DIRECCION_SERVICIO. Copia .env.example a .env.local y pon ahi la direccion del servicio del avance 2.',
+  );
+}
+
+const DIRECCION_DEL_SERVICIO = direccionConfigurada.replace(/\/$/, '');
 
 const LLAVE_GUARDADA = 'cafebox.credencial';
 

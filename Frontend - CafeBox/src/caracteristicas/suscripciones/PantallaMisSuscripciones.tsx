@@ -13,6 +13,7 @@ import {
 } from '../../componentes/formato';
 import { Boton, Encabezado, Insignia, Tarjeta } from '../../componentes/ui';
 import type { EstadoSuscripcion, Suscripcion } from '../../api/tipos';
+import { IconoCaja } from '../../componentes/Iconos';
 
 export const TONO_SUSCRIPCION: Record<EstadoSuscripcion, 'verde' | 'ambar' | 'rojo' | 'neutro'> = {
   ACTIVA: 'verde',
@@ -49,7 +50,7 @@ export function PantallaMisSuscripciones() {
           case 'vacio':
             return (
               <Vacio
-                icono="📦"
+                icono={<IconoCaja />}
                 titulo="Todavía no tienes ninguna suscripción"
                 motivo="Cuando te suscribas a un plan, aquí verás cuándo te llega tu próxima caja y podrás pausarla o cambiarla."
                 accion={

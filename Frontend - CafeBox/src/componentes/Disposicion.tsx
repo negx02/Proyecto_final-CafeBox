@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 
 import { useSesion } from '../sesion/ContextoSesion';
 import { Boton } from './ui';
+import { IconoCerrar, IconoMenu, IconoTaza } from './Iconos';
 
 const ENLACES_PUBLICOS = [{ a: '/planes', texto: 'Planes' }];
 
@@ -36,11 +37,8 @@ export function Disposicion() {
             to="/"
             className="flex items-center gap-2.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cafe-400"
           >
-            <span
-              aria-hidden="true"
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-cafe-800 text-base text-crema-50"
-            >
-              ☕
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-cafe-800 text-crema-50">
+              <IconoTaza className="h-5 w-5" />
             </span>
             <span className="font-serif text-lg leading-none text-cafe-900">
               CafeBox
@@ -103,7 +101,7 @@ export function Disposicion() {
             aria-label="Abrir menú"
             className="rounded-lg border border-cafe-300 px-3 py-2 text-sm text-cafe-800 md:hidden"
           >
-            {menuAbierto ? '✕' : '☰'}
+            {menuAbierto ? <IconoCerrar className="h-5 w-5" /> : <IconoMenu className="h-5 w-5" />}
           </button>
         </div>
 
@@ -182,7 +180,7 @@ export function Disposicion() {
               className="shrink-0 rounded-lg px-2 py-1 text-sm text-ambar-800 hover:bg-ambar-100"
               aria-label="Descartar aviso"
             >
-              ✕
+              <IconoCerrar className="h-4 w-4" />
             </button>
           </div>
         </div>

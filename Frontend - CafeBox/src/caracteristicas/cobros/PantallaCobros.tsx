@@ -19,6 +19,7 @@ import {
 import { Boton, Encabezado, Insignia, Tarjeta } from '../../componentes/ui';
 import { useSesion } from '../../sesion/ContextoSesion';
 import type { CobroConDetalle, EstadoCobro } from '../../api/tipos';
+import { IconoRecibo } from '../../componentes/Iconos';
 
 const TONO_COBRO: Record<EstadoCobro, 'verde' | 'ambar' | 'rojo' | 'neutro'> = {
   COBRADO: 'verde',
@@ -73,7 +74,7 @@ export function PantallaCobros() {
           case 'vacio':
             return (
               <Vacio
-                icono="🧾"
+                icono={<IconoRecibo />}
                 titulo="Todavía no tienes cobros"
                 motivo="Cuando se arme tu primera caja aparecerá aquí su cobro, con su fecha y su monto."
                 accion={

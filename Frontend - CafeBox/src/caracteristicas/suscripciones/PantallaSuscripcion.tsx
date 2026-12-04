@@ -30,6 +30,7 @@ import { DialogoCambioDePlan, DialogoCancelar, DialogoPausa, DialogoSaltar } fro
 import { TONO_SUSCRIPCION } from './PantallaMisSuscripciones';
 import { TONO_ENTREGA } from '../entregas/PantallaEntregas';
 import type { SuscripcionConHistorial } from '../../api/tipos';
+import { IconoCalendario, IconoCandado } from '../../componentes/Iconos';
 
 type DialogoAbierto = 'pausa' | 'salto' | 'cambio' | 'cancelar' | null;
 
@@ -66,7 +67,7 @@ export function PantallaSuscripcion() {
     if (error instanceof ErrorDelServicio && error.esSinPermiso) {
       return (
         <NoEncontrado
-          icono="🔒"
+          icono={<IconoCandado />}
           titulo="Esta suscripción no es tuya"
           motivo="Sólo el dueño de una suscripción puede verla."
           enlace={{ a: '/suscripciones', texto: 'Ver mis suscripciones' }}
@@ -136,7 +137,7 @@ export function PantallaSuscripcion() {
                   case 'vacio':
                     return (
                       <Vacio
-                        icono="🗓️"
+                        icono={<IconoCalendario />}
                         titulo="No hay entregas por venir"
                         motivo={
                           datos.estado === 'CANCELADA'

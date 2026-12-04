@@ -32,8 +32,8 @@ a arrancar. Vite lee las variables al arrancar, no en caliente.
 
 | Comando                 | Qué hace                                              |
 | ----------------------- | ----------------------------------------------------- |
-| `npm run construir`     | Compila para producción en `dist/`.                   |
-| `npm run previsualizar` | Sirve lo compilado, para revisarlo antes de entregar. |
+| `npm run build`         | Compila para producción en `dist/`.                   |
+| `npm run preview`       | Sirve lo compilado, para revisarlo antes de entregar. |
 | `npm run verificar`     | Revisa los tipos de todo el proyecto.                 |
 
 ## Cuentas para probar
