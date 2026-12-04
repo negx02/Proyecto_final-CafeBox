@@ -9,7 +9,9 @@ import { PantallaCobros } from './modulos/cobros/PantallaCobros';
 import { PantallaEntrega } from './modulos/entregas/PantallaEntrega';
 import { PantallaEntregas } from './modulos/entregas/PantallaEntregas';
 import { PantallaOperacion } from './modulos/operacion/PantallaOperacion';
+import { PantallaPlan } from './modulos/planes/PantallaPlan';
 import { PantallaPlanes } from './modulos/planes/PantallaPlanes';
+import { PantallaProducto } from './modulos/productos/PantallaProducto';
 import { PantallaProductos } from './modulos/productos/PantallaProductos';
 import { PantallaTablero } from './modulos/tablero/PantallaTablero';
 import { PantallaIngreso } from './sesion/PantallaIngreso';
@@ -45,10 +47,26 @@ export function App() {
         }
       />
       <Route
+        path="/planes/:id"
+        element={
+          <Protegida>
+            <PantallaPlan />
+          </Protegida>
+        }
+      />
+      <Route
         path="/productos"
         element={
           <Protegida>
             <PantallaProductos />
+          </Protegida>
+        }
+      />
+      <Route
+        path="/productos/:id"
+        element={
+          <Protegida>
+            <PantallaProducto />
           </Protegida>
         }
       />

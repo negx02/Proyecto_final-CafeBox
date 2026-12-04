@@ -73,8 +73,8 @@ del servicio: aunque alguien escriba la dirección a mano, el servicio responde
 | Módulo          | Qué se hace ahí                                                                                 |
 | --------------- | ----------------------------------------------------------------------------------------------- |
 | Tablero         | Suscriptores por estado, dinero cobrado en el periodo, ingreso recurrente y entregas detenidas. |
-| Planes          | Listado con búsqueda, alta, edición, retiro del catálogo y reactivación.                        |
-| Productos       | Inventario con búsqueda y filtro de existencias, alta, edición, baja y reactivación.            |
+| Planes | Listado con búsqueda, detalle, alta, edición, retiro del catálogo y reactivación. |
+| Productos | Inventario con búsqueda y filtro de existencias, detalle, alta, edición, baja y reactivación. |
 | Cobertura       | Ciudades donde se entrega: abrir y cerrar.                                                      |
 | Generar ciclo   | Genera las entregas y cobros del siguiente ciclo, y el reporte de cajas por armar de una fecha. |
 | Entregas        | Listado filtrable por día, estado, plan y ciudad. Avanza una entrega o todas las de un día.     |
@@ -161,8 +161,9 @@ y las acciones siempre en la última columna, donde se esperan.
 - Enlace para saltar al contenido, foco de teclado siempre visible, diálogos que
   cierran con Escape y enfocan su primer campo al abrir, y formularios que se
   envían con Enter.
-- Las pantallas de detalle tienen su propia dirección, así que el enlace de una
-  entrega se puede copiar y pasar a un compañero.
+- Las pantallas de detalle tienen su propia dirección — `/planes/:id`,
+  `/productos/:id` y `/entregas/:id` — así que el enlace se puede copiar y pasar
+  a un compañero.
 - Sin fuentes externas: el panel no depende de la red para verse bien.
 
 ## Qué falta y por qué

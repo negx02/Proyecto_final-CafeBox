@@ -153,6 +153,10 @@ export const api = {
     return pedir(http.get('/admin/planes'));
   },
 
+  plan(id: string): Promise<Plan> {
+    return pedir(http.get(`/planes/${id}`));
+  },
+
   crearPlan(datos: DatosDePlan): Promise<Plan> {
     return pedir(http.post('/admin/planes', datos));
   },

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import { api } from '../../api/cliente';
 import { useConsulta, useOperacion } from '../../api/consulta';
@@ -96,6 +97,11 @@ export function PantallaProductos() {
       derecha: true,
       contenido: (producto) => (
         <div className="flex justify-end gap-1.5">
+          <Link to={`/productos/${producto.id}`}>
+            <Boton variante="secundario" pequeno>
+              Ver
+            </Boton>
+          </Link>
           <Boton variante="secundario" pequeno onClick={() => setEditando(producto)}>
             Editar
           </Boton>
@@ -231,7 +237,7 @@ export function PantallaProductos() {
   );
 }
 
-function FormularioDeProducto({
+export function FormularioDeProducto({
   producto,
   alGuardar,
   alCerrar,
