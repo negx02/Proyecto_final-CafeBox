@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 
 import { api } from '../../api/cliente';
 import { useConsulta, useOperacion } from '../../api/consulta';
-import { ErrorDelServicio } from '../../api/errores';
+import { esRecursoInexistente } from '../../api/errores';
 import { AvisoDeError, Cargando, ErrorDePantalla } from '../../componentes/Estados';
 import { dinero, fecha, identificadorCorto, TEXTO_FRECUENCIA } from '../../componentes/formato';
 import { DialogoDeConfirmacion } from '../../componentes/formulario';
@@ -29,7 +29,7 @@ export function PantallaPlan() {
 
   if (plan.estado === 'error') {
     const error = plan.error;
-    if (error instanceof ErrorDelServicio && error.esNoEncontrado) {
+    if (esRecursoInexistente(error)) {
       return (
         <NoEncontrado
           titulo="Este plan no existe"
@@ -164,7 +164,10 @@ export function PantallaPlan() {
           textoConfirmar={datos.activo ? 'Sí, retirarlo' : 'Sí, reactivarlo'}
           enCurso={cambiarActivo.enCurso}
           alConfirmar={() => void cambiarActivo.ejecutar(!datos.activo)}
-          alCerrar={() => setRetirando(false)}
+          alCerrar={() => {
+            cambiarActivo.limpiarError();
+            setRetirando(false);
+          }}
         >
           <AvisoDeError error={cambiarActivo.error} />
         </DialogoDeConfirmacion>

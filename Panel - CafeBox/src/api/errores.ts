@@ -66,6 +66,13 @@ export function valeLaPenaReintentar(error: unknown): boolean {
   return false;
 }
 
+export function esRecursoInexistente(error: unknown): boolean {
+  if (!(error instanceof ErrorDelServicio)) return false;
+  if (error.esNoEncontrado) return true;
+  if (!error.esValidacion) return false;
+  return (error.campos ?? []).some((campo) => campo.campo === 'id' || campo.campo.endsWith('.id'));
+}
+
 export function erroresPorCampo(error: unknown): Record<string, string> {
   return error instanceof ErrorDelServicio && error.esValidacion ? error.porCampo : {};
 }

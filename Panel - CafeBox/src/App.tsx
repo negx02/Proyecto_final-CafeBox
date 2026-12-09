@@ -13,6 +13,8 @@ import { PantallaPlan } from './modulos/planes/PantallaPlan';
 import { PantallaPlanes } from './modulos/planes/PantallaPlanes';
 import { PantallaProducto } from './modulos/productos/PantallaProducto';
 import { PantallaProductos } from './modulos/productos/PantallaProductos';
+import { PantallaSuscripcion } from './modulos/suscripciones/PantallaSuscripcion';
+import { PantallaSuscripciones } from './modulos/suscripciones/PantallaSuscripciones';
 import { PantallaTablero } from './modulos/tablero/PantallaTablero';
 import { PantallaIngreso } from './sesion/PantallaIngreso';
 import { RutaProtegida } from './sesion/RutaProtegida';
@@ -35,6 +37,22 @@ export function App() {
         element={
           <Protegida>
             <PantallaTablero />
+          </Protegida>
+        }
+      />
+      <Route
+        path="/suscripciones"
+        element={
+          <Protegida>
+            <PantallaSuscripciones />
+          </Protegida>
+        }
+      />
+      <Route
+        path="/suscripciones/:id"
+        element={
+          <Protegida>
+            <PantallaSuscripcion />
           </Protegida>
         }
       />

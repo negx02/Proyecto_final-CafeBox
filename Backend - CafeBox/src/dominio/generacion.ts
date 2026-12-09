@@ -82,6 +82,9 @@ export async function generarCiclo(
     armadaEn: null,
     enviadaEn: null,
     entregadaEn: null,
+    entregadaLatitud: null,
+    entregadaLongitud: null,
+    entregadaPrecision: null,
     creadoEn: reloj.ahora(),
   };
   await repos.entregas.crear(entrega);
@@ -128,6 +131,9 @@ async function registrarSaltada(
     armadaEn: null,
     enviadaEn: null,
     entregadaEn: null,
+    entregadaLatitud: null,
+    entregadaLongitud: null,
+    entregadaPrecision: null,
     creadoEn: deps.reloj.ahora(),
   };
   await repos.entregas.crear(entrega);

@@ -268,7 +268,10 @@ export function PantallaEntregas() {
           textoConfirmar={porFecha.accion === 'armar' ? 'Sí, armarlas' : 'Sí, enviarlas'}
           enCurso={avanzarPorFecha.enCurso}
           alConfirmar={() => void avanzarPorFecha.ejecutar(porFecha.fecha, porFecha.accion)}
-          alCerrar={() => setPorFecha(null)}
+          alCerrar={() => {
+            avanzarPorFecha.limpiarError();
+            setPorFecha(null);
+          }}
         >
           <Campo
             etiqueta="Día"

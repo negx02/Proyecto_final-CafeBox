@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useState, type ReactNode } from 'react';
 
 import { Boton, Dialogo } from './ui';
 
@@ -49,6 +49,7 @@ export function DialogoDeFormulario({
   children: ReactNode;
 }) {
   const [confirmandoSalida, setConfirmandoSalida] = useState(false);
+  const idFormulario = useId();
 
   useAvisoAlSalir(sucio);
 
@@ -89,13 +90,14 @@ export function DialogoDeFormulario({
           <Boton variante="secundario" onClick={intentarCerrar} disabled={enCurso}>
             Cancelar
           </Boton>
-          <Boton onClick={alGuardar} disabled={enCurso}>
+          <Boton type="submit" form={idFormulario} disabled={enCurso}>
             {enCurso ? 'Guardando…' : textoGuardar}
           </Boton>
         </>
       }
     >
       <form
+        id={idFormulario}
         onSubmit={(evento) => {
           evento.preventDefault();
           alGuardar();
@@ -103,9 +105,6 @@ export function DialogoDeFormulario({
         className="space-y-4"
       >
         {children}
-        <button type="submit" className="sr-only">
-          {textoGuardar}
-        </button>
       </form>
     </Dialogo>
   );

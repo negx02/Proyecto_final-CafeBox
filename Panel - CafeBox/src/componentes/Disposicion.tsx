@@ -10,6 +10,7 @@ import {
   IconoIntercambio,
   IconoMapa,
   IconoMenu,
+  IconoPersonas,
   IconoPlanes,
   IconoProductos,
   IconoSalir,
@@ -27,6 +28,7 @@ interface Entrada {
 
 const ENTRADAS: Entrada[] = [
   { a: '/', texto: 'Tablero', icono: <IconoTablero />, grupo: 'Negocio' },
+  { a: '/suscripciones', texto: 'Suscripciones', icono: <IconoPersonas />, grupo: 'Negocio' },
   { a: '/planes', texto: 'Planes', icono: <IconoPlanes />, grupo: 'Catálogo' },
   { a: '/productos', texto: 'Productos', icono: <IconoProductos />, grupo: 'Catálogo' },
   { a: '/cobertura', texto: 'Cobertura', icono: <IconoMapa />, grupo: 'Catálogo' },

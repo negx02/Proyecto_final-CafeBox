@@ -249,7 +249,10 @@ export function PantallaPlanes() {
           textoConfirmar={retirando.activo ? 'Sí, retirarlo' : 'Sí, reactivarlo'}
           enCurso={retirar.enCurso}
           alConfirmar={() => void retirar.ejecutar(retirando)}
-          alCerrar={() => setRetirando(null)}
+          alCerrar={() => {
+            retirar.limpiarError();
+            setRetirando(null);
+          }}
         >
           <AvisoDeError error={retirar.error} />
         </DialogoDeConfirmacion>

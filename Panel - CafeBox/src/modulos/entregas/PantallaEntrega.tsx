@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 
 import { api } from '../../api/cliente';
 import { useConsulta, useOperacion } from '../../api/consulta';
-import { ErrorDelServicio } from '../../api/errores';
+import { esRecursoInexistente } from '../../api/errores';
 import { AvisoDeError, Cargando, ErrorDePantalla } from '../../componentes/Estados';
 import {
   fecha,
@@ -33,7 +33,7 @@ export function PantallaEntrega() {
 
   if (entrega.estado === 'error') {
     const error = entrega.error;
-    if (error instanceof ErrorDelServicio && error.esNoEncontrado) {
+    if (esRecursoInexistente(error)) {
       return (
         <NoEncontrado
           titulo="Esta entrega no existe"
@@ -159,6 +159,31 @@ export function PantallaEntrega() {
               </div>
             </dl>
           </Tarjeta>
+
+          {datos.entregadaLatitud !== null && datos.entregadaLongitud !== null ? (
+            <Tarjeta className="p-5">
+              <h2 className="text-sm font-semibold text-tinta-800">Dónde se entregó</h2>
+              <p className="mt-2 font-mono text-xs text-tinta-700">
+                {datos.entregadaLatitud.toFixed(6)}, {datos.entregadaLongitud.toFixed(6)}
+              </p>
+              {datos.entregadaPrecision !== null ? (
+                <p className="mt-1 text-xs text-tinta-500">
+                  Precisión de {datos.entregadaPrecision} metros
+                </p>
+              ) : null}
+              <a
+                href={`https://www.google.com/maps?q=${datos.entregadaLatitud},${datos.entregadaLongitud}`}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-block text-xs text-azul-800 underline"
+              >
+                Ver en el mapa
+              </a>
+              <p className="mt-3 text-xs leading-relaxed text-tinta-500">
+                La registró la aplicación del repartidor al marcar la entrega.
+              </p>
+            </Tarjeta>
+          ) : null}
         </div>
       </div>
     </>

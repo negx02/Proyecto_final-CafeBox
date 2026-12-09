@@ -96,6 +96,16 @@ export function IconoIntercambio({ className }: PropsDeIcono) {
   );
 }
 
+export function IconoPersonas({ className }: PropsDeIcono) {
+  return (
+    <Base className={className}>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0" />
+      <path d="M16 5.6a3.2 3.2 0 0 1 0 6.3M17.5 14.5a5.5 5.5 0 0 1 3 5" />
+    </Base>
+  );
+}
+
 export function IconoSalir({ className }: PropsDeIcono) {
   return (
     <Base className={className}>

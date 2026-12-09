@@ -181,7 +181,10 @@ export function PantallaOperacion() {
           textoConfirmar="Sí, generar"
           enCurso={generar.enCurso}
           alConfirmar={() => void generar.ejecutar()}
-          alCerrar={() => setConfirmando(false)}
+          alCerrar={() => {
+            generar.limpiarError();
+            setConfirmando(false);
+          }}
         >
           <AvisoDeError error={generar.error} />
         </DialogoDeConfirmacion>

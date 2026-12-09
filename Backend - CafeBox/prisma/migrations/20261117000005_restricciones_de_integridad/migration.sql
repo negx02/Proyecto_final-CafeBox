@@ -45,10 +45,7 @@ ALTER TABLE `cambios_de_plan`
         CHECK (`estado` IN ('SOLICITADO', 'CONFIRMADO', 'RECHAZADO'));
 
 ALTER TABLE `usuarios`
-    ADD CONSTRAINT `usuarios_rol_valido` CHECK (`rol` IN ('ADMIN', 'CLIENTE')),
-    ADD CONSTRAINT `usuarios_admin_sin_cliente`
-        CHECK ((`rol` = 'ADMIN' AND `cliente_id` IS NULL)
-               OR (`rol` = 'CLIENTE' AND `cliente_id` IS NOT NULL));
+    ADD CONSTRAINT `usuarios_rol_valido` CHECK (`rol` IN ('ADMIN', 'CLIENTE'));
 
 ALTER TABLE `clientes`
     ADD CONSTRAINT `clientes_nombre_no_vacio` CHECK (CHAR_LENGTH(TRIM(`nombre`)) > 0),

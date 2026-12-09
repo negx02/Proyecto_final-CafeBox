@@ -102,7 +102,10 @@ export function PantallaCobertura() {
           textoConfirmar="Sí, cerrar la ciudad"
           enCurso={quitar.enCurso}
           alConfirmar={() => void quitar.ejecutar(quitando)}
-          alCerrar={() => setQuitando(null)}
+          alCerrar={() => {
+            quitar.limpiarError();
+            setQuitando(null);
+          }}
         >
           <AvisoDeError error={quitar.error} />
         </DialogoDeConfirmacion>

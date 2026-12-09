@@ -164,7 +164,10 @@ export function PantallaProducto() {
           textoConfirmar={datos.activo ? 'Sí, darlo de baja' : 'Sí, reactivarlo'}
           enCurso={cambiarActivo.enCurso}
           alConfirmar={() => void cambiarActivo.ejecutar(!datos.activo)}
-          alCerrar={() => setDandoDeBaja(false)}
+          alCerrar={() => {
+            cambiarActivo.limpiarError();
+            setDandoDeBaja(false);
+          }}
         >
           <AvisoDeError error={cambiarActivo.error} />
         </DialogoDeConfirmacion>

@@ -9,6 +9,7 @@ import type {
   DatosDeProducto,
   Entrega,
   EstadoCambioDePlan,
+  FiltroDeSuscripciones,
   FiltroDeCobros,
   FiltroDeEntregas,
   Plan,
@@ -18,6 +19,8 @@ import type {
   ResultadoPorFecha,
   ResumenDelTablero,
   Sesion,
+  Suscripcion,
+  SuscripcionDetallada,
   Usuario,
 } from './tipos';
 
@@ -163,6 +166,14 @@ export const api = {
 
   actualizarPlan(id: string, cambios: Partial<DatosDePlan> & { activo?: boolean }): Promise<Plan> {
     return pedir(http.patch(`/admin/planes/${id}`, cambios));
+  },
+
+  suscripciones(filtro: FiltroDeSuscripciones = {}): Promise<Suscripcion[]> {
+    return pedir(http.get('/suscripciones', { params: soloLoQueTiene(filtro) }));
+  },
+
+  suscripcion(id: string): Promise<SuscripcionDetallada> {
+    return pedir(http.get(`/suscripciones/${id}`));
   },
 
   productos(): Promise<Producto[]> {

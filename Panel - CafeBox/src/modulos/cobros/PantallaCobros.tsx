@@ -197,7 +197,10 @@ export function PantallaCobros() {
           textoConfirmar="Sí, quedó cobrado"
           enCurso={registrarCobrado.enCurso}
           alConfirmar={() => void registrarCobrado.ejecutar(cobrando)}
-          alCerrar={() => setCobrando(null)}
+          alCerrar={() => {
+            registrarCobrado.limpiarError();
+            setCobrando(null);
+          }}
         >
           <AvisoDeError error={registrarCobrado.error} />
         </DialogoDeConfirmacion>

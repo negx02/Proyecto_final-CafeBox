@@ -70,16 +70,17 @@ del servicio: aunque alguien escriba la dirección a mano, el servicio responde
 
 ## Los módulos
 
-| Módulo          | Qué se hace ahí                                                                                 |
-| --------------- | ----------------------------------------------------------------------------------------------- |
-| Tablero         | Suscriptores por estado, dinero cobrado en el periodo, ingreso recurrente y entregas detenidas. |
-| Planes | Listado con búsqueda, detalle, alta, edición, retiro del catálogo y reactivación. |
-| Productos | Inventario con búsqueda y filtro de existencias, detalle, alta, edición, baja y reactivación. |
-| Cobertura       | Ciudades donde se entrega: abrir y cerrar.                                                      |
-| Generar ciclo   | Genera las entregas y cobros del siguiente ciclo, y el reporte de cajas por armar de una fecha. |
-| Entregas        | Listado filtrable por día, estado, plan y ciudad. Avanza una entrega o todas las de un día.     |
-| Cobros          | Listado por estado y periodo. Registra el resultado de cada cobro.                              |
-| Cambios de plan | Las solicitudes de los clientes: aprobar o rechazar.                                            |
+| Módulo          | Qué se hace ahí                                                                                                 |
+| --------------- | --------------------------------------------------------------------------------------------------------------- |
+| Tablero         | Suscriptores por estado, dinero cobrado en el periodo, ingreso recurrente y entregas detenidas.                 |
+| Suscripciones   | Listado filtrable por plan, estado y cliente, y detalle con el historial de entregas, cobros y cambios de plan. |
+| Planes          | Listado con búsqueda, detalle, alta, edición, retiro del catálogo y reactivación.                               |
+| Productos       | Inventario con búsqueda y filtro de existencias, detalle, alta, edición, baja y reactivación.                   |
+| Cobertura       | Ciudades donde se entrega: abrir y cerrar.                                                                      |
+| Generar ciclo   | Genera las entregas y cobros del siguiente ciclo, y el reporte de cajas por armar de una fecha.                 |
+| Entregas        | Listado filtrable por día, estado, plan y ciudad. Avanza una entrega o todas las de un día.                     |
+| Cobros          | Listado por estado y periodo. Registra el resultado de cada cobro.                                              |
+| Cambios de plan | Las solicitudes de los clientes: aprobar o rechazar.                                                            |
 
 ## Cómo se comportan las pantallas
 
@@ -168,11 +169,10 @@ y las acciones siempre en la última columna, donde se esperan.
 
 ## Qué falta y por qué
 
-- **No hay administración de clientes ni de suscripciones una por una.** El
-  servicio no expone esos listados al backoffice, y agregarlos habría sido
-  cambiar el avance 2 más de lo necesario. El panel llega a cada suscripción por
-  sus entregas, sus cobros y sus cambios de plan, que es como se trabaja en el
-  día a día.
+- **No hay administración de clientes.** El servicio no expone un listado de
+  clientes al backoffice. Las suscripciones sí se administran, y de ahí sale el
+  nombre y la ciudad de cada cliente; lo que falta es poder editar sus datos, que
+  hoy sólo cambia el propio cliente desde su portal.
 - **El cobro no toca una pasarela real.** El panel registra el resultado que el
   negocio ya conoce, igual que el servicio.
 - **La generación del ciclo la lanza una persona**, no un trabajo programado. Es

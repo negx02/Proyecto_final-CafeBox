@@ -132,6 +132,9 @@ model Entrega {
   armadaEn     DateTime? @map("armada_en") @db.DateTime(3)
   enviadaEn    DateTime? @map("enviada_en") @db.DateTime(3)
   entregadaEn  DateTime? @map("entregada_en") @db.DateTime(3)
+  entregadaLatitud   Decimal? @map("entregada_latitud") @db.Decimal(9, 6)
+  entregadaLongitud  Decimal? @map("entregada_longitud") @db.Decimal(9, 6)
+  entregadaPrecision Int?     @map("entregada_precision")
   creadoEn     DateTime  @map("creado_en") @db.DateTime(3)
 
   suscripcion Suscripcion @relation(fields: [suscripcionId], references: [id])

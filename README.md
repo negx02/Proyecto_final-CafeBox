@@ -3,29 +3,32 @@
 Proyecto final de Tópico de Aplicaciones Web, plan 2023. Proyecto 6:
 suscripciones de café de especialidad con entregas recurrentes.
 
-El proyecto son **tres aplicaciones separadas**: un servicio que guarda los datos
-y aplica las reglas, el portal con el que el cliente contrata y administra su
-suscripción, y el panel con el que el personal administra el negocio. El mismo
-servicio atiende a los dos clientes sin que ninguno haya tenido que ceder para
-acomodar al otro.
+El proyecto son **cuatro aplicaciones separadas**: un servicio que guarda los
+datos y aplica las reglas, el portal con el que el cliente contrata y administra
+su suscripción, el panel con el que el personal administra el negocio, y la
+aplicación Android con la que el repartidor registra las entregas en la calle. El
+mismo servicio atiende a los tres clientes sin que ninguno haya tenido que ceder
+para acomodar a los otros.
 
-|                   |                                                                                      |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| Repositorio       | https://github.com/negx02/Proyecto_final-CafeBox                                     |
-| Capturas y video  | https://drive.google.com/drive/folders/172OoP9Q_X3FR2z50aqw-ZY-9mrIjceNW?usp=sharing |
-| Rama del servicio | `feat-servicio`                                                                      |
-| Rama del portal   | `feat-storefront`                                                                    |
-| Rama del panel    | `feat-administracion`                                                                |
+|                             |                                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------ |
+| Repositorio                 | https://github.com/negx02/Proyecto_final-CafeBox                                     |
+| Capturas y video            | https://drive.google.com/drive/folders/172OoP9Q_X3FR2z50aqw-ZY-9mrIjceNW?usp=sharing |
+| Rama del servicio           | `feat-servicio`                                                                      |
+| Rama del portal             | `feat-storefront`                                                                    |
+| Rama del panel              | `feat-administracion`                                                                |
+| Rama de la aplicación móvil | `feat-movil`                                                                         |
 
 ---
 
 ## Qué hay en esta carpeta
 
 ```
-Avance3/
+CafeBox/
 ├── Backend - CafeBox/
 ├── Frontend - CafeBox/
-└── Panel - CafeBox/
+├── Panel - CafeBox/
+└── Movil - CafeBox/
 ```
 
 | Carpeta              | Qué es                                                                    | Su documentación               |
@@ -33,6 +36,7 @@ Avance3/
 | `Backend - CafeBox`  | Servicio HTTP. Express, Prisma, MySQL. Aplica todas las reglas.           | `Backend - CafeBox/README.md`  |
 | `Frontend - CafeBox` | Portal del cliente. React, Vite, axios. No guarda datos ni aplica reglas. | `Frontend - CafeBox/README.md` |
 | `Panel - CafeBox`    | Panel administrativo del personal. Consume el mismo servicio.             | `Panel - CafeBox/README.md`    |
+| `Movil - CafeBox`    | Aplicación del repartidor para Android, con Capacitor.                    | `Movil - CafeBox/README.md`    |
 
 Cada carpeta tiene su README con el detalle: puntos de entrada, reglas, cuentas
 de prueba, estructura interna y qué falta en cada una. Lo que sigue aquí es lo
@@ -101,7 +105,16 @@ npm install
 npm run dev
 ```
 
-El portal queda en `http://localhost:5173`, el panel en `http://localhost:5174` y el servicio en
+Y la aplicación del repartidor, que en la computadora corre en el navegador y en
+el teléfono se instala como APK:
+
+```bash
+cd "Movil - CafeBox"
+npm install
+npm run dev
+```
+
+El portal queda en `http://localhost:5173`, el panel en `http://localhost:5174`, la aplicación en `http://localhost:5175` y el servicio en
 `http://localhost:3000`, con su documentación navegable en
 `http://localhost:3000/documentacion`.
 
@@ -133,7 +146,7 @@ rechazo por cobertura se pueda demostrar.
 
 ---
 
-## Dónde se cumple cada requerimiento del avance 3
+## Dónde se cumple cada requerimiento del portal del cliente
 
 | Requerimiento                                            | Dónde                                             |
 | -------------------------------------------------------- | ------------------------------------------------- |

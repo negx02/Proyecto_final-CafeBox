@@ -95,7 +95,16 @@ export interface Entrega {
   armadaEn: string | null;
   enviadaEn: string | null;
   entregadaEn: string | null;
+  entregadaLatitud: number | null;
+  entregadaLongitud: number | null;
+  entregadaPrecision: number | null;
   creadoEn: string;
+}
+
+export interface UbicacionDeEntrega {
+  latitud: number;
+  longitud: number;
+  precision?: number;
 }
 
 export interface Cobro {

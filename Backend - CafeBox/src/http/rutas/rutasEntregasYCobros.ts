@@ -67,9 +67,26 @@ export function rutasEntregasYCobros(app: Aplicacion): Router {
   router.post(
     '/entregas/:id/recepciones',
     exigirRol('ADMIN'),
-    validar({ params: z.object({ id: uuid }) }),
+    validar({
+      params: z.object({ id: uuid }),
+      body: z
+        .object({
+          latitud: z.coerce.number().min(-90).max(90),
+          longitud: z.coerce.number().min(-180).max(180),
+          precision: z.coerce.number().int().min(0).optional(),
+        })
+        .partial()
+        .optional(),
+    }),
     manejar(async (req, res) => {
-      creado(res, await ciclos.avanzarEstado(req.params.id, 'ENTREGADA'));
+      const cuerpo = req.body as
+        | { latitud?: number; longitud?: number; precision?: number }
+        | undefined;
+      const ubicacion =
+        cuerpo && cuerpo.latitud !== undefined && cuerpo.longitud !== undefined
+          ? { latitud: cuerpo.latitud, longitud: cuerpo.longitud, precision: cuerpo.precision }
+          : undefined;
+      creado(res, await ciclos.avanzarEstado(req.params.id, 'ENTREGADA', ubicacion));
     }),
   );
 

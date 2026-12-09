@@ -253,18 +253,28 @@ SQL, para que se vea qué hace cada una:
 | `003_indices_de_reglas`               | Índices únicos que sostienen las reglas.            |
 | `004_ciclos_cobros_y_cambios_de_plan` | Entregas, cobros y cambios de plan.                 |
 | `005_restricciones_de_integridad`     | Las restricciones `CHECK`.                          |
+| `006_ubicacion_de_entrega`            | Dónde se entregó la caja, que registra la aplicación del repartidor. |
 
 La base refuerza por sí misma los montos y cantidades no negativas, los estados
 dentro de su lista, las fechas coherentes, un cobro por entrega, un ciclo por
 número de ciclo en cada suscripción, y las llaves foráneas con su regla de
 borrado.
 
-Tres reglas no las refuerza, porque MySQL no tiene índices únicos parciales como
-PostgreSQL: una suscripción vigente por cliente y plan, una entrega
-`PROGRAMADA` por suscripción y un cambio de plan pendiente por suscripción. Las
-tres se aplican en el dominio dentro de la transacción y siguen respondiendo
-409. El riesgo que queda conviene decirlo: dos peticiones idénticas en el mismo
-instante podrían colarse las dos, porque ya no hay una segunda red en la base.
+Cinco reglas no las refuerza, por dos motivos distintos.
+
+Tres, porque MySQL no tiene índices únicos parciales como PostgreSQL: una
+suscripción vigente por cliente y plan, una entrega `PROGRAMADA` por suscripción
+y un cambio de plan pendiente por suscripción. Las tres se aplican en el dominio
+dentro de la transacción y siguen respondiendo 409. El riesgo que queda conviene
+decirlo: dos peticiones idénticas en el mismo instante podrían colarse las dos,
+porque ya no hay una segunda red en la base.
+
+Las otras dos, porque MySQL rechaza un `CHECK` sobre una columna que además
+tiene llave foránea con acción referencial, con el error 3823. Son que el plan
+nuevo de un cambio sea distinto del anterior, que el dominio aplica con el
+código `PLAN_IGUAL`, y que un administrador no tenga cliente y un cliente sí lo
+tenga, que queda garantizado por cómo se crean las cuentas: sólo el registro
+crea clientes y sólo el seed crea administradores.
 
 ---
 

@@ -91,6 +91,9 @@ export interface Entrega {
   armadaEn: string | null;
   enviadaEn: string | null;
   entregadaEn: string | null;
+  entregadaLatitud: number | null;
+  entregadaLongitud: number | null;
+  entregadaPrecision: number | null;
   plan: { id: string; nombre: string; frecuencia: Frecuencia } | null;
   ciudad: string | null;
   direccionEntrega: string | null;
@@ -202,4 +205,94 @@ export interface FiltroDeCobros {
   estado?: EstadoCobro;
   desde?: string;
   hasta?: string;
+}
+
+export interface EntregaCruda {
+  id: string;
+  suscripcionId: string;
+  planId: string;
+  ciclo: number;
+  fechaProgramada: string;
+  estado: EstadoEntrega;
+  bolsas: number;
+  motivoSalto: string | null;
+  armadaEn: string | null;
+  enviadaEn: string | null;
+  entregadaEn: string | null;
+  entregadaLatitud: number | null;
+  entregadaLongitud: number | null;
+  entregadaPrecision: number | null;
+}
+
+export interface CobroCrudo {
+  id: string;
+  suscripcionId: string;
+  entregaId: string | null;
+  ciclo: number;
+  monto: number;
+  estado: EstadoCobro;
+  fecha: string;
+  motivoFallo: string | null;
+}
+
+export interface CambioDePlanCrudo {
+  id: string;
+  suscripcionId: string;
+  planAnteriorId: string;
+  planNuevoId: string;
+  cicloAplica: number;
+  estado: EstadoCambioDePlan;
+  solicitadoEn: string;
+  resueltoEn: string | null;
+}
+
+export interface Pausa {
+  id: string;
+  suscripcionId: string;
+  desde: string;
+  hasta: string;
+}
+
+export interface Suscripcion {
+  id: string;
+  clienteId: string;
+  planId: string;
+  estado: EstadoSuscripcion;
+  fechaInicio: string;
+  diaEntregaPreferido: number;
+  direccionEntrega: string;
+  ciudad: string;
+  ciclosGenerados: number;
+  pausadaDesde: string | null;
+  pausadaHasta: string | null;
+  canceladaEn: string | null;
+  omisionesConsecutivas: number;
+  creadoEn: string;
+  plan: {
+    id: string;
+    nombre: string;
+    precioCiclo: number;
+    frecuencia: Frecuencia;
+    bolsasPorEntrega: number;
+  } | null;
+  cliente: { id: string; nombre: string; ciudad: string } | null;
+  proximaEntrega: {
+    id: string;
+    ciclo: number;
+    fechaProgramada: string;
+    estado: EstadoEntrega;
+  } | null;
+}
+
+export interface SuscripcionDetallada extends Suscripcion {
+  entregas: EntregaCruda[];
+  cobros: CobroCrudo[];
+  cambiosDePlan: CambioDePlanCrudo[];
+  pausas: Pausa[];
+}
+
+export interface FiltroDeSuscripciones {
+  planId?: string;
+  estado?: EstadoSuscripcion;
+  clienteId?: string;
 }

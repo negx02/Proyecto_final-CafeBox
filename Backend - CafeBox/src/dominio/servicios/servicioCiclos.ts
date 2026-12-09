@@ -2,7 +2,13 @@ import { fechaDelCiclo } from '../calendario.js';
 import { ErrorDeRegla, ErrorNoEncontrado, ErrorSinPermiso, MENSAJES_DE_REGLA } from '../errores.js';
 import { generarCiclo, type ResultadoGeneracion } from '../generacion.js';
 import type { GeneradorDeId, Reloj, UnidadDeTrabajo } from '../puertos.js';
-import type { Entrega, EstadoEntrega, FechaISO, Identidad } from '../tipos.js';
+import type {
+  Entrega,
+  EstadoEntrega,
+  FechaISO,
+  Identidad,
+  UbicacionDeEntrega,
+} from '../tipos.js';
 
 const TRANSICIONES: Record<EstadoEntrega, EstadoEntrega[]> = {
   PROGRAMADA: ['ARMADA', 'SALTADA'],
@@ -146,7 +152,11 @@ export function crearServicioCiclos(deps: {
       return enriquecida;
     },
 
-    async avanzarEstado(id: string, nuevoEstado: EstadoEntrega) {
+    async avanzarEstado(
+      id: string,
+      nuevoEstado: EstadoEntrega,
+      ubicacion?: UbicacionDeEntrega,
+    ) {
       return unidad.enTransaccion(async (repos) => {
         const entrega = await repos.entregas.obtener(id);
         if (!entrega) throw new ErrorNoEncontrado('entrega', id);
@@ -175,6 +185,16 @@ export function crearServicioCiclos(deps: {
           armadaEn: nuevoEstado === 'ARMADA' ? ahora : entrega.armadaEn,
           enviadaEn: nuevoEstado === 'ENVIADA' ? ahora : entrega.enviadaEn,
           entregadaEn: nuevoEstado === 'ENTREGADA' ? ahora : entrega.entregadaEn,
+          entregadaLatitud:
+            nuevoEstado === 'ENTREGADA' && ubicacion ? ubicacion.latitud : entrega.entregadaLatitud,
+          entregadaLongitud:
+            nuevoEstado === 'ENTREGADA' && ubicacion
+              ? ubicacion.longitud
+              : entrega.entregadaLongitud,
+          entregadaPrecision:
+            nuevoEstado === 'ENTREGADA' && ubicacion
+              ? (ubicacion.precision ?? null)
+              : entrega.entregadaPrecision,
         };
         await repos.entregas.actualizar(actualizada);
 

@@ -107,6 +107,9 @@ const aEntrega = (f: FilaEntrega): Entrega => ({
   armadaEn: f.armadaEn ? aMarca(f.armadaEn) : null,
   enviadaEn: f.enviadaEn ? aMarca(f.enviadaEn) : null,
   entregadaEn: f.entregadaEn ? aMarca(f.entregadaEn) : null,
+  entregadaLatitud: f.entregadaLatitud === null ? null : aNumero(f.entregadaLatitud),
+  entregadaLongitud: f.entregadaLongitud === null ? null : aNumero(f.entregadaLongitud),
+  entregadaPrecision: f.entregadaPrecision ?? null,
   creadoEn: aMarca(f.creadoEn),
 });
 
@@ -482,6 +485,9 @@ export function crearRepositoriosPrisma(bd: ClientePrisma): Repositorios {
             armadaEn: e.armadaEn ? deMarca(e.armadaEn) : null,
             enviadaEn: e.enviadaEn ? deMarca(e.enviadaEn) : null,
             entregadaEn: e.entregadaEn ? deMarca(e.entregadaEn) : null,
+            entregadaLatitud: e.entregadaLatitud,
+            entregadaLongitud: e.entregadaLongitud,
+            entregadaPrecision: e.entregadaPrecision,
             creadoEn: deMarca(e.creadoEn),
           },
         });
@@ -497,6 +503,9 @@ export function crearRepositoriosPrisma(bd: ClientePrisma): Repositorios {
             armadaEn: e.armadaEn ? deMarca(e.armadaEn) : null,
             enviadaEn: e.enviadaEn ? deMarca(e.enviadaEn) : null,
             entregadaEn: e.entregadaEn ? deMarca(e.entregadaEn) : null,
+            entregadaLatitud: e.entregadaLatitud,
+            entregadaLongitud: e.entregadaLongitud,
+            entregadaPrecision: e.entregadaPrecision,
           },
         });
       },
